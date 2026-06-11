@@ -265,7 +265,7 @@
 <body>
 
     <audio id="bgMusic" loop>
-        <source src="c:\Users\GRAZIELLE\Downloads\Every Kind of Way.mp3" type="audio/mpeg">
+        <source src="Every Kind of Way.mp3" type="audio/mpeg">
         Your browser does not support the audio element.
     </audio>
 
@@ -314,7 +314,7 @@
                 <div class="right-side">
                     <div class="video-container">
                         <video autoplay muted loop playsinline controls>
-                            <source src="c:\Users\GRAZIELLE\Downloads\155e9cde-9feb-4672-a2d3-c4f00b9528af.mp4" type="video/mp4">
+                            <source src="155e9cde-9feb-4672-a2d3-c4f00b9528af.mp4" type="video/mp4">
                         </video>
                     </div>
                 </div>
@@ -328,7 +328,7 @@
                 <div class="right-side">
                     <div class="video-container">
                         <video muted loop playsinline controls>
-                            <source src="c:\Users\GRAZIELLE\Downloads\f9edd758-12e9-4ded-9a40-3b5f76e888d6.mp4" type="video/mp4">
+                            <source src="f9edd758-12e9-4ded-9a40-3b5f76e888d6.mp4" type="video/mp4">
                         </video>
                     </div>
                 </div>
@@ -342,7 +342,7 @@
                 <div class="right-side">
                     <div class="video-container">
                         <video muted loop playsinline controls>
-                            <source src="c:\Users\GRAZIELLE\Downloads\015c554a-9a63-4090-b8c1-a6c8ded29744.mp4" type="video/mp4">
+                            <source src="015c554a-9a63-4090-b8c1-a6c8ded29744.mp4" type="video/mp4">
                         </video>
                     </div>
                 </div>
@@ -356,7 +356,7 @@
                 <div class="right-side">
                     <div class="video-container">
                         <video muted loop playsinline controls>
-                            <source src="c:\Users\GRAZIELLE\Downloads\93ea07cc-2fb6-4f2c-8290-694e9cafa1e7.mp4" type="video/mp4">
+                            <source src="93ea07cc-2fb6-4f2c-8290-694e9cafa1e7.mp4" type="video/mp4">
                         </video>
                     </div>
                 </div>
@@ -370,7 +370,7 @@
                 <div class="right-side">
                     <div class="video-container">
                         <video muted loop playsinline controls>
-                            <source src="c:\Users\GRAZIELLE\Downloads\42636262-723d-4417-a1dc-e1cca3dc47f6.mp4" type="video/mp4">
+                            <source src="42636262-723d-4417-a1dc-e1cca3dc47f6.mp4" type="video/mp4">
                         </video>
                     </div>
                 </div>
@@ -384,7 +384,7 @@
                 <div class="right-side">
                     <div class="video-container">
                         <video muted loop playsinline controls>
-                            <source src="c:\Users\GRAZIELLE\Downloads\502705be-0b80-4277-9a0c-4296abdd9b6e.mp4" type="video/mp4">
+                            <source src="502705be-0b80-4277-9a0c-4296abdd9b6e.mp4" type="video/mp4">
                         </video>
                     </div>
                 </div>
@@ -393,14 +393,12 @@
             <div id="yes-i" class="page-content-section">
                 <div class="left-side">
                     <h1 class="main-heading">yes I, my boyfriend!💍</h1>
-                    <p class="sub-text">When I said yes to you, I wasn't saying yes to a perfect relationship. I was saying yes to all the memories we'll create, the lessons we'll learn, and the challenges we'll face together. I know we won't always agree, and there will be days when we argue or misunderstand each other, but even on those days, I will still choose you.
-I don't want us to dwell on the mistakes and hurts of the past. Instead, I want us to focus on what we have now, the love we've built, the happiness we share, and the future we're creating together. Every day, I choose to appreciate the little moments, the laughter, the comfort, and the way we continue to grow side by side.
-So today, and every day after, my answer remains the same, I choose you, not because we're perfect, but because you're the person I want to face life's ups and downs with. I LOVE YOU, KYAN!💕✨</p>
+                    <p class="sub-text">When I said yes to you, I wasn't saying yes to a perfect relationship. I was saying yes to all the memories we'll create, the lessons we'll learn, and the challenges we'll face together. I know we won't always agree, and there will be days when we argue or misunderstand each other, but even on those days, I will still choose you. I don't want us to dwell on the mistakes and hurts of the past. Instead, I want us to focus on what we have now, the love we've built, the happiness we share, and the future we're creating together. Every day, I choose to appreciate the little moments, the laughter, the comfort, and the way we continue to grow side by side. So today, and every day after, my answer remains the same, I choose you, not because we're perfect, but because you're the person I want to face life's ups and downs with. I LOVE YOU, KYAN!💕✨</p>
                 </div>
                 <div class="right-side">
                     <div class="video-container">
                         <video muted loop playsinline controls>
-                            <source src="c:\Users\GRAZIELLE\Downloads\6dd7f8d6-0417-4ace-91dd-125270a3e5a3.mp4" type="video/mp4">
+                            <source src="6dd7f8d6-0417-4ace-91dd-125270a3e5a3.mp4" type="video/mp4">
                         </video>
                     </div>
                 </div>
@@ -440,7 +438,9 @@ So today, and every day after, my answer remains the same, I choose you, not bec
             // 4. Activate current chosen content block layout target
             const targetPage = document.getElementById(pageId);
             targetPage.classList.add('active');
-            event.currentTarget.classList.add('active');
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
 
             // 5. Trigger playback on the new active page's video
             const activeVideo = targetPage.querySelector('.video-container video');

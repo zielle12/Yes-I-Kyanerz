@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> WHATEVER KYAN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-pink: #FFAEBF;
+            --dot-pink: #FFC2D1;
+            --card-bg: #FCF5EB; /* Lighter, soft creamy beige background */
+            --text-pink-main: #FF4B72;
+            --text-pink-dark: #D6335C;
+            --nav-bg: #FFF0F3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Pink polka-dot outer background */
+            background-color: var(--bg-pink);
+            background-image: radial-gradient(var(--dot-pink) 30%, transparent 30%),
+                              radial-gradient(var(--dot-pink) 30%, transparent 30%);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Central beige card container */
+        .stamp-card {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 1150px;
+            min-height: 620px;
+            padding: 45px;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(180, 50, 80, 0.15);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- Scattered Background Diamonds --- */
+        .bg-diamonds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .diamond-sparkle {
+            position: absolute;
+            color: var(--text-pink-main);
+            font-size: 1.2rem;
+            opacity: 0.45;
+        }
+
+        .dm1 { top: 12%; left: 32%; font-size: 1.4rem; }
+        .dm2 { top: 22%; left: 8%; font-size: 1.1rem; }
+        .dm3 { top: 38%; left: 5%; font-size: 1.5rem; }
+        .dm4 { top: 62%; left: 45%; font-size: 1.3rem; }
+        .dm5 { top: 82%; left: 12%; font-size: 1.2rem; }
+        .dm6 { top: 78%; left: 38%; font-size: 1.6rem; }
+        .dm7 { top: 15%; left: 48%; font-size: 1rem; }
+        .dm8 { top: 8%; left: 60%; font-size: 1.3rem; }
+        .dm9 { top: 48%; left: 52%; font-size: 1.5rem; }
+        .dm10 { bottom: 8%; right: 48%; font-size: 1.2rem; }
+        .dm11 { top: 30%; right: 6%; font-size: 1.4rem; }
+        .dm12 { bottom: 25%; right: 4%; font-size: 1.1rem; }
+        .dm13 { bottom: 8%; right: 15%; font-size: 1.6rem; }
+
+        /* Header block */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Upper Left: Sender Info block */
+        .sender-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .heart-box {
+            background: #FFFFFF;
+            border: 1.5px solid #FFCCD7;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 14px;
+        }
+
+        .heart-box svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--text-pink-main);
+        }
+
+        .from-text {
+            font-size: 1.7rem;
+            color: var(--text-pink-main);
+            font-weight: 400;
+        }
+        
+        .from-text span {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            margin-left: 4px;
+        }
+
+        /* Upper Right: Navigation Menu Capsule */
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            background: var(--nav-bg);
+            padding: 6px;
+            border-radius: 30px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: var(--text-pink-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+        }
+
+        .navbar a:hover {
+            color: var(--text-pink-main);
+        }
+
+        .navbar a.active {
+            background-color: var(--text-pink-main);
+            color: #FFFFFF;
+        }
+
+        /* Master wrapper container */
+        .main-content-wrapper {
+            position: relative;
+            flex-grow: 1;
+            z-index: 5;
+        }
+
+        /* Each separate page section is configured as a standalone layout grid */
+        .page-content-section {
+            display: none; /* Hidden by default */
+            grid-template-columns: 1.1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* When active, switch display mechanism to grid container */
+        .page-content-section.active {
+            display: grid;
+        }
+
+        /* Left column content text rules */
+        .left-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .main-heading {
+            font-family: 'Caveat', cursive;
+            font-size: 6rem;
+            color: var(--text-pink-main);
+            margin-bottom: 25px;
+            line-height: 1;
+        }
+
+        .sub-text {
+            font-size: 1.35rem;
+            color: #6E535A;
+            line-height: 1.6;
+            max-width: 95%;
+        }
+
+        /* Right column video wrapper block */
+        .right-side {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .video-container {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: #2C2C2C;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border: 8px solid #FFFFFF;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Layout Fallback rules */
+        @media (max-width: 950px) {
+            .card-header {
+                flex-direction: column;
+                gap: 25px;
+                align-items: flex-start;
+            }
+            .navbar {
+                width: 100%;
+                overflow-x: auto;
+            }
+            .navbar ul {
+                width: max-content;
+            }
+            .page-content-section.active {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .main-heading {
+                font-size: 4.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="c:\Users\GRAZIELLE\Downloads\Every Kind of Way.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="stamp-card">
+        
+        <div class="bg-diamonds">
+            <div class="diamond-sparkle dm1">✦</div><div class="diamond-sparkle dm2">✦</div>
+            <div class="diamond-sparkle dm3">✦</div><div class="diamond-sparkle dm4">✦</div>
+            <div class="diamond-sparkle dm5">✦</div><div class="diamond-sparkle dm6">✦</div>
+            <div class="diamond-sparkle dm7">✦</div><div class="diamond-sparkle dm8">✦</div>
+            <div class="diamond-sparkle dm9">✦</div><div class="diamond-sparkle dm10">✦</div>
+            <div class="diamond-sparkle dm11">✦</div><div class="diamond-sparkle dm12">✦</div>
+            <div class="diamond-sparkle dm13">✦</div>
+        </div>
+
+        <header class="card-header">
+            <div class="sender-info">
+                <div class="heart-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.5 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+                <div class="from-text">From: <span>pretty zielle ♡</span></div>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#" class="nav-link active" onclick="switchPage('home', event)">Home</a></li>
+                    <li><a href="#" class="nav-link" onclick="switchPage('jan', event)">Jan</a></li>
+                    <li><a href="#" class="nav-link" onclick="switchPage('feb', event)">Feb</a></li>
+                    <li><a href="#" class="nav-link" onclick="switchPage('mar', event)">Mar</a></li>
+                    <li><a href="#" class="nav-link" onclick="switchPage('apr', event)">Apr</a></li>
+                    <li><a href="#" class="nav-link" onclick="switchPage('may', event)">May</a></li>
+                    <li><a href="#" class="nav-link" onclick="switchPage('yes-i', event)">Yes I</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="main-content-wrapper">
+
+            <div id="home" class="page-content-section active">
+                <div class="left-side">
+                    <h1 class="main-heading">hi baby!</h1>
+                    <p class="sub-text">I fell in love with you because of all the small things you don't even realize you're doing.</p>
+                </div>
+                <div class="right-side">
+                    <div class="video-container">
+                        <video autoplay muted loop playsinline controls>
+                            <source src="c:\Users\GRAZIELLE\Downloads\155e9cde-9feb-4672-a2d3-c4f00b9528af.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <div id="jan" class="page-content-section">
+                <div class="left-side">
+                    <h1 class="main-heading">january ✨</h1>
+                    <p class="sub-text">It all started with simple notes and silly jokes that somehow led to our very first coffee date. ☕❤️</p>
+                </div>
+                <div class="right-side">
+                    <div class="video-container">
+                        <video muted loop playsinline controls>
+                            <source src="c:\Users\GRAZIELLE\Downloads\f9edd758-12e9-4ded-9a40-3b5f76e888d6.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feb" class="page-content-section">
+                <div class="left-side">
+                    <h1 class="main-heading">february 🌹</h1>
+                    <p class="sub-text">We spent almost every day together, learning more about each other and creating little moments that made us smile. 🥰</p>
+                </div>
+                <div class="right-side">
+                    <div class="video-container">
+                        <video muted loop playsinline controls>
+                            <source src="c:\Users\GRAZIELLE\Downloads\015c554a-9a63-4090-b8c1-a6c8ded29744.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mar" class="page-content-section">
+                <div class="left-side">
+                    <h1 class="main-heading">march 🌸</h1>
+                    <p class="sub-text">A special month because you introduced me to your parents for the first time, making me feel even closer to you.😘</p>
+                </div>
+                <div class="right-side">
+                    <div class="video-container">
+                        <video muted loop playsinline controls>
+                            <source src="c:\Users\GRAZIELLE\Downloads\93ea07cc-2fb6-4f2c-8290-694e9cafa1e7.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <div id="apr" class="page-content-section">
+                <div class="left-side">
+                    <h1 class="main-heading">april 🌧️</h1>
+                    <p class="sub-text">We explored new places together and made sweet memories from every little adventure we shared. ✨</p>
+                </div>
+                <div class="right-side">
+                    <div class="video-container">
+                        <video muted loop playsinline controls>
+                            <source src="c:\Users\GRAZIELLE\Downloads\42636262-723d-4417-a1dc-e1cca3dc47f6.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <div id="may" class="page-content-section">
+                <div class="left-side">
+                    <h1 class="main-heading">may ☀️</h1>
+                    <p class="sub-text">You visited our house more often, and I got to cook for you. It was also the month you got to know my family better and became a bigger part of my life. 🏡💕</p>
+                </div>
+                <div class="right-side">
+                    <div class="video-container">
+                        <video muted loop playsinline controls>
+                            <source src="c:\Users\GRAZIELLE\Downloads\502705be-0b80-4277-9a0c-4296abdd9b6e.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <div id="yes-i" class="page-content-section">
+                <div class="left-side">
+                    <h1 class="main-heading">yes I, my boyfriend!💍</h1>
+                    <p class="sub-text">When I said yes to you, I wasn't saying yes to a perfect relationship. I was saying yes to all the memories we'll create, the lessons we'll learn, and the challenges we'll face together. I know we won't always agree, and there will be days when we argue or misunderstand each other, but even on those days, I will still choose you.
+I don't want us to dwell on the mistakes and hurts of the past. Instead, I want us to focus on what we have now, the love we've built, the happiness we share, and the future we're creating together. Every day, I choose to appreciate the little moments, the laughter, the comfort, and the way we continue to grow side by side.
+So today, and every day after, my answer remains the same, I choose you, not because we're perfect, but because you're the person I want to face life's ups and downs with. I LOVE YOU, KYAN!💕✨</p>
+                </div>
+                <div class="right-side">
+                    <div class="video-container">
+                        <video muted loop playsinline controls>
+                            <source src="c:\Users\GRAZIELLE\Downloads\6dd7f8d6-0417-4ace-91dd-125270a3e5a3.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Music activation trigger on the visitor's first tap/click anywhere
+        document.body.addEventListener('click', function() {
+            if (bgMusic.paused) {
+                bgMusic.volume = 0.8; // Set volume directly to exactly 80%
+                bgMusic.play().catch(err => console.log("Audio unlock successful: ", err));
+            }
+        }, { once: true }); // Runs only on the very first click
+
+        function switchPage(pageId, event) {
+            event.preventDefault();
+            
+            // 1. Pause any page-specific video currently playing
+            const allVideos = document.querySelectorAll('.video-container video');
+            allVideos.forEach(video => {
+                video.pause();
+            });
+
+            // 2. Hide all page-content layouts
+            const pages = document.querySelectorAll('.page-content-section');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // 3. Clear link highlight focus points
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => link.classList.remove('active'));
+            
+            // 4. Activate current chosen content block layout target
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            // 5. Trigger playback on the new active page's video
+            const activeVideo = targetPage.querySelector('.video-container video');
+            if (activeVideo) {
+                activeVideo.currentTime = 0; 
+                activeVideo.play().catch(err => console.log("Video track updated: ", err));
+            }
+        }
+    </script>
+</body>
+</html>
